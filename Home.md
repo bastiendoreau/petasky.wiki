@@ -6,6 +6,7 @@ Chaque programme a une fonction '_main_' d'où l'importance de spécifier la cla
 Les commandes Maven utilisées sont<br/>
 mvn compile<br/>
 mvn package<br/>
+Un jar est alors généré dans le répertoire target du projet avec pour nom sparkjava-0.0.0-1-SNAPSHOT<br/>
 <br/>
 
 ## Présentation des programmes, de leurs utilisations et de leurs limites.
