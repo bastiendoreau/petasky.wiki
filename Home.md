@@ -9,7 +9,32 @@ mvn package<br/>
 <br/>
 
 ## Présentation des programmes, de leurs utilisations et de leurs limites.
-### SparkManyFiles<br/>
+### SparkGreaterThan <br/>
+Ce JAR récupère un fichier csv et opére plusieurs traitements.<br/>
+Récupération de certaines valeurs sur chaque ligne (tuple) et enregistrement en mémoire dans des JavaRDD<Long>. <br/>
+Filtrage de ces valeurs sur des critères précis ( > , > & < , == ) en enregistrement en mémoire ds de nouveaux JavaRDD.<br/>
+Décompte des résultats obtenus. <br/>
+Enregistrement d'un JavaRDD en base. <br/>
+<br/>
+Ce JAR est appliqué sur obj.csv (voir conteneur Swift sur Openstack), une base de type 'lsst' de 4 millions de tuples. <br/>
+Pour récupérer un champ précis d'une ligne (du JavaRDD), on utilisera la fonction '_split_' qui découpe la ligne à chaque virgule et rentre tous les morceaux de la ligne dans un tableau. <br/>
+Il suffit alors de récupérer la bonne valeur du tableau.<br/>
+Des marqueurs de temps permettent de quantifier le temps pris pour ces opérations. Comme attendu, les opérations de mapping sont négligeables (qq millisecondes) <br/>
+Les traitements sont effectués lors des 'count' et ces derniers sont de l'ordre de 30 sec sur Openstack. <br/>
+L'enregistrement final du JavaRDD en base dure environ 80 secondes.<br/>
+Résultats attendus - <br/>
+Valeur 1 Objectid  > 433327840000000 : 801171<br/>
+Valeur 3 ra_ps > 90° : 752629<br/>
+Valeur 55 ue1_sg > 0.17 & < 0.18 : 17360<br/>
+<br/>
 
+### SparkManyFiles<br/>
+Ce JAR permet de récuperer tous les fichiers (tableaux en csv) d'un répertoire défini en argument et de les enregistrer dans un JavaPairRDD <br/>
+La deuxième valeur de chaque ligne du fichier est filtrée et ajoutée à un résultat. <br/>
+Ce résultat est enregistré dans un fichier de destination défini en argument <br/>
+<br/>
+Ce JAR fonctionne en production avec Openstack en utilisant un répertoire de fichiers 'repcsv'. Il ne fonctionne pas avec le répertoire 'lsst' de 1.9 Tera en raison de problèmes de mémoire. <br/>
+En effet, la fonction '_wholeTextFiles_' utilisée sur le SparkContext ne fonctionne qu'avec de petits fichiers.<br/>
+ 
 
 
