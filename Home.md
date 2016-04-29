@@ -29,6 +29,18 @@ Valeur 3 ra_ps > 90° : 752629<br/>
 Valeur 55 ue1_sg > 0.17 & < 0.18 : 17360<br/>
 <br/>
 
+### SparkJoinLsst<br/>
+Cet éxécutable permet d'effectuer une jointure entre la table Object et la table ForcedSource dans la base lsst<br/>
+Le champ "deepSourceId" et le champ "psfFlux" de la table ForcedSource sont récupérés ainsi que les champs "deepSourceId", "ra" et "decl" de la table Object.<br/>
+Une jointure est réalisée sur le champ commun "deepSourceId".<br/>
+Le résultat de la jointure étant du type JavaPairRDD<String, Tuple2<String, String>>, càd peu pratique à utiliser, toutes les valeurs sont concaténées dans un String.<br/>
+Le résultat est donc un JavaRDD<String>
+Ce résultat est enregistré dans le répertoire indiqué par le troisième argument<br/>
+<br/>
+Au total trois arguments doivent être donnés : les deux tables en question ainsi qu'un répertoire où sera écrit le résultat.<br/> 
+Exemple : arg1: ForcedSource_100.32.csv    arg2: Object_10032.csv     arg3: sortieJoinlsst  <br/>
+<br/>
+
 ### SparkManyFiles<br/>
 Ce JAR permet de récuperer tous les fichiers (tableaux en csv) d'un répertoire défini en argument et de les enregistrer dans un JavaPairRDD <br/>
 La deuxième valeur de chaque ligne du fichier est filtrée et ajoutée à un résultat. <br/>
