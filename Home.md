@@ -39,7 +39,13 @@ Ce résultat est enregistré dans le répertoire indiqué par le troisième argu
 <br/>
 Au total trois arguments doivent être donnés : les deux tables en question ainsi qu'un répertoire où sera écrit le résultat.<br/> 
 Exemple : arg1: ForcedSource_100.32.csv    arg2: Object_10032.csv     arg3: sortieJoinlsst  <br/>
-<br/>
+Résultats attendus : <br/>
+Différents temps d'éxécution, <br/>
+Concaténation de deepSourceId, psfFlux, ra et decl. Les trois premières lignes sont récupérées et affichées. <br/>
+4401452420171823;116.34999847;7.41394368998967;36.7138330256472, <br/>
+4401452420171823;39.173599243;7.41394368998967;36.7138330256472, <br/>
+4401452420171823;89.143501282;7.41394368998967;36.7138330256472 <br/>
+
 
 ### SparkManyFiles<br/>
 Ce JAR permet de récuperer tous les fichiers (tableaux en csv) d'un répertoire défini en argument et de les enregistrer dans un JavaPairRDD <br/>
