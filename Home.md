@@ -33,8 +33,8 @@ Valeur 55 ue1_sg > 0.17 & < 0.18 : 17360<br/>
 Cet éxécutable permet d'effectuer une jointure entre la table Object et la table ForcedSource dans la base lsst<br/>
 Le champ "deepSourceId" et le champ "psfFlux" de la table ForcedSource sont récupérés ainsi que les champs "deepSourceId", "ra" et "decl" de la table Object.<br/>
 Une jointure est réalisée sur le champ commun "deepSourceId".<br/>
-Le résultat de la jointure étant du type JavaPairRDD<String, Tuple2<String, String>>, càd peu pratique à utiliser, toutes les valeurs sont concaténées dans un String.<br/>
-Le résultat est donc un JavaRDD<String>
+Le résultat de la jointure étant du type JavaPairRDD(String, Tuple2(String, String)), càd peu pratique à utiliser, toutes les valeurs sont concaténées dans un String.<br/>
+Le résultat est donc un JavaRDD(String)
 Ce résultat est enregistré dans le répertoire indiqué par le troisième argument<br/>
 <br/>
 Au total trois arguments doivent être donnés : les deux tables en question ainsi qu'un répertoire où sera écrit le résultat.<br/> 
@@ -42,9 +42,7 @@ Exemple : arg1: ForcedSource_100.32.csv    arg2: Object_10032.csv     arg3: sort
 Résultats attendus : <br/>
 Différents temps d'éxécution, <br/>
 Concaténation de deepSourceId, psfFlux, ra et decl. Les trois premières lignes sont récupérées et affichées. <br/>
-4401452420171823;116.34999847;7.41394368998967;36.7138330256472, <br/>
-4401452420171823;39.173599243;7.41394368998967;36.7138330256472, <br/>
-4401452420171823;89.143501282;7.41394368998967;36.7138330256472 <br/>
+4401452420171823;116.34999847;7.41394368998967;36.7138330256472, ...<br/>
 
 
 ### SparkManyFiles<br/>
